@@ -1,0 +1,49 @@
+= API Reference
+:toc:
+:toc-placement: preamble
+:toclevels: 3
+
+// Need some preamble to get TOC:
+{empty}
+
+== Versions
+
+This is version 1.0 (_major number increments on incompatible API changes_).
+
+
+== Location
+
+https://example.com/this-service/rpc
+
+
+== Common Errors
+
+These standard JSON-RPC 2.0 errors can be returned for any request.
+
+- `-32602, "Invalid params"` with the optional addition of `": <reason>"`
+- `-1, "Access denied"` with the optional addition of `": <reason>"`
+
+
+== Common Parameters
+
+=== Ctx
+
+Object describing context of RPC call.
+
+- `Ctx` (_object_)
+  * `PlatformKey` (_string_) - shared secret key for all services
+  * `ServiceName` (_string_) - service making this RPC call
+
+
+== Methods
+
+=== Something.GetStr
+
+Returns a batch of values, supposed to be used as something.
+
+- *Parameters:* (_object_)
+  * `Ctx`
+  * `Amount` (_int_, between 1 and 1024) - how many values wanted
+- *Results:* (_array_) - may contain 0 to `Amount` elements
+  * (_string_, Base64URL) - encoded value of something
+- *Errors:*
