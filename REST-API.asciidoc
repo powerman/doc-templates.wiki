@@ -1,0 +1,139 @@
+= API Reference
+:toc:
+:toc-placement: preamble
+:toclevels: 3
+
+// Need some preamble to get TOC:
+{empty}
+
+== Versions
+
+This is version 1.0 (_major number increments on incompatible API changes_).
+
+
+== Location
+
+https://example.com/this-service/
+
+
+== Common Errors
+
+These standard HTTP errors can be returned for any request.
+
+- *Status Codes:*
+  * `400 Bad Request` - wrong params/headers/etc.
+  * `404 Not Found`
+  * `405 Method Not Allowed`
+  * `500 Internal Server Error`
+- *Response Headers:*
+  * `Content-Type` - plain text or html
+- *Response Body:*
+  * plain text or html
+
+
+== Endpoints
+
+=== What it does in terms of business-logic
+
+Detailed description about this endpoint or group of related endpoints.
+
+==== `GET /something`
+
+Detailed description about this endpoint.
+
+- *Request Headers:*
+  * `Accept: application/json`
+  * `Authorization` - service A *username* and *password* provided using HTTP BasicAuth
+- *Request Parameters:*
+  * `some` (_string_) - parameter description
+  * `items` (_array of int_) - array element description
+- *Status Codes:*
+  * `200 OK`
+  * `401 Unauthorized` - missing `Authorization` header
+  * `403 Forbidden` - username or password is wrong
+  * `429 Too Many Requests` - bruteforce detected
+  * `502 Bad Gateway` - wrong response from service A
+  * `504 Gateway Timeout` - unable to connect to / get response from service A
+- *Response Headers:*
+  * `Content-Type: application/json`
+- *Response JSON Object:* (`200 OK`)
+  * `result` (_object_)
+    ** `some` (_string_) - value description
+    ** `thing` (_string_) - value description
+- *Response JSON Object:* (other status codes)
+  * `error` (_string_) - short error description
+
+===== Examples
+
+====== Example HTTP request: GET /something
+
+```http
+GET /this-service/something?some=abc&items=10&items=20 HTTP/1.1
+Host: example.com
+Authorization: Basic dXNlcjpwYXNzCg==
+```
+
+====== Example JSON response: GET /something - 200
+
+```json
+{
+  "result": {
+    "some": "some value",
+    "thing": "thing value"
+  }
+}
+```
+
+====== Example JSON response: GET /something - 403
+
+```json
+{"error":"Username or password incorrect"}
+```
+
+=== What it does in terms of business-logic
+
+Detailed description about this endpoint or group of related endpoints.
+
+==== `GET /something-else`
+
+- *Request Headers:*
+  * `Accept: application/json`
+- *Status Codes:*
+  * `200 OK`
+  * `502 Bad Gateway` - wrong response from service A
+  * `504 Gateway Timeout` - unable to connect to / get response from service A
+- *Response Headers:*
+  * `Content-Type: application/json`
+- *Response JSON Object:* (`200 OK`)
+  * `result` (_array of objects_) - description of array (may be empty), each element is description of element:
+    ** `something` (_string_)
+    ** `else` (_string_)
+- *Response JSON Object:* (other status codes)
+  * `error` (_string_) - short error description
+
+===== Examples
+
+====== Example HTTP request: GET /something-else
+
+```http
+GET /this-service/something-else HTTP/1.1
+Host: example.com
+Accept: application/json
+```
+
+====== Example JSON response: GET /something-else - 200
+
+```json
+{
+  "result": [
+    {"something":"aaa", "else":"ccc"},
+    {"something":"bbb", "else":"ddd"}
+  ]
+}
+```
+
+====== Example JSON response: GET /something-else - 504
+
+```json
+{"error":"Failed to get response from service A"}
+```
