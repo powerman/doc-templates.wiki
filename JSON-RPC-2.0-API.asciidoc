@@ -31,7 +31,7 @@ These standard JSON-RPC 2.0 errors can be returned for any request.
 Object describing context of RPC call.
 
 - `Ctx` (_object_)
-  * `PlatformKey` (_string_) - shared secret key for all services
+  * `ServiceKey` (_string_) - shared secret key for all services
   * `ServiceName` (_string_) - service making this RPC call
 
 
